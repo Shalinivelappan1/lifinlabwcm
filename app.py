@@ -239,7 +239,7 @@ CONCEPTS = [
       trap="Use the right denominator for each stage: raw material ÷ **consumption**, WIP ÷ **production cost**, finished goods ÷ **cost of goods sold**, debtors ÷ **sales**. Dividing everything by sales is the commonest error.",
       latex=[r"\text{RM days} = \frac{\text{Avg RM stock}}{\text{RM consumption}}\times 360 \qquad \text{WIP days} = \frac{\text{Avg WIP}}{\text{Production cost}}\times 360",
              r"\text{FG days} = \frac{\text{Avg FG stock}}{\text{COGS}}\times 360 \qquad \text{Debtor days} = \frac{\text{Avg debtors}}{\text{Sales}}\times 360",
-             r"\text{Operating cycle} = \text{RM} + \text{WIP} + \text{FG} + \text{Debtor days}"],
+             r"\text{Operating cycle (OC)} = \underbrace{\text{RM} + \text{WIP} + \text{FG days}}_{\text{DIO}} + \underbrace{\text{Debtor days}}_{\text{DSO}}"],
       q="Find Kaveri Kurtis's operating cycle (₹ lakh, 360 days). Average stocks: fabric **300**, WIP **120**, finished kurtas **250**; debtors **1,350**. Yearly: fabric used **3,600**, production cost **7,200**, cost of goods sold **7,500**, sales **10,800**.",
       chk=("Operating cycle (days)", 93, 0.05),
       steps=["Fabric (RM) days = 300 ÷ 3,600 × 360 = **30**.", "WIP days = 120 ÷ 7,200 × 360 = **6**.",
@@ -251,7 +251,7 @@ CONCEPTS = [
       an="If the tailor's cloth merchant lets him pay in 30 days, the tailor's own money is stuck only for the rest of the loop.",
       ind="Large retailers that collect cash at the counter and pay suppliers in 30–60 days can have a cash cycle near zero or negative: suppliers finance their stock. Kaveri is on the other side of that deal.",
       trap="Creditor days are measured against **purchases** (or consumption, if purchases aren't given), not sales.",
-      latex=[r"\text{Creditor days} = \frac{\text{Avg creditors}}{\text{Purchases}}\times 360", r"\text{Cash cycle} = \text{Operating cycle} - \text{Creditor days}"],
+      latex=[r"\text{DPO (creditor days)} = \frac{\text{Avg creditors}}{\text{Purchases}}\times 360", r"\text{CCC} = \text{DIO} + \text{DSO} - \text{DPO} = \text{OC} - \text{DPO}"],
       q="Kaveri's operating cycle is **93 days**. Average creditors are **₹300 lakh** on fabric of **₹3,600 lakh** a year. Find the creditor days, the cash cycle and the number of cycles a year.",
       chk=("Cash cycle (days)", 63, 0.05),
       steps=["Creditor days = 300 ÷ 3,600 × 360 = **30 days**.", "Cash cycle = 93 − 30 = **63 days**.",
@@ -533,7 +533,7 @@ Working capital assumptions: (a) raw material stock 3 months of average consumpt
 
 
 def practice_tab():
-    pin("Practice problems")
+    pin("Random cash-cycle problems")
     probs = [None, None, None, st.container()]
     with probs[3]:
         new_clicked = st.button("🎲 Give me a new problem")
@@ -588,28 +588,188 @@ def classroom_tab():
               r"\text{RM days} = \tfrac{\text{RM}}{\text{Consumption}}\times360 \quad \text{WIP days} = \tfrac{\text{WIP}}{\text{Prod. cost}}\times360 \quad \text{FG days} = \tfrac{\text{FG}}{\text{COGS}}\times360 \quad \text{Debtor days} = \tfrac{\text{Debtors}}{\text{Sales}}\times360",
               r"\text{Operating cycle} = \text{RM} + \text{WIP} + \text{FG} + \text{Debtor days} \qquad \text{Cash cycle} = \text{OC} - \text{Creditor days}",
               r"\text{WC} = \text{Operating cost}\times\tfrac{\text{Cash cycle}}{360} \qquad \text{Purchases} = \text{Consumption} + \text{Closing RM} - \text{Opening RM}",
-              r"\text{Cash freed} = \tfrac{\text{Sales}}{365}\times\text{Days saved}"]:
+              r"\text{Cash freed} = \tfrac{\text{Sales}}{360}\times\text{Days saved}"]:
         st.latex(L)
 
 
 # ================================================================== layout
+# ================================================================== framework, game, workbook problems
+import json as _json, os as _os
+WB = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "workbook.json"), encoding="utf-8"))
+_PCT = ("0.00%", "0.0000%", "0.000%")
+
+
+def _given(v, f):
+    if f in _PCT or f == "0%": return f"{v * 100:g}%"
+    if "₹" in f: return rsi(v) if v >= 1000 else f"₹{v:g}"
+    return f"{v:,.2f}".rstrip("0").rstrip(".") if isinstance(v, float) else f"{v:,}"
+
+
+def wb_check(key, label, correct, pct):
+    shown = correct * 100 if pct else correct
+    tol = 0.05 if pct else max(abs(shown) * 0.002, 0.01)
+    v = st.number_input(label + (" (%)" if pct else ""), value=None, step=0.01, format="%.2f", key=key, placeholder="Your answer")
+    if v is not None:
+        if abs(v - shown) <= tol: st.success(f"Correct: {shown:,.2f}{'%' if pct else ''}")
+        else: st.error("Not yet. Open the hint, or reveal the steps below.")
+
+
+def workbook_problems():
+    pin("Workbook problems (same as the Excel practice workbook)")
+    sticky("Six multi-step problems: W1–W2 for Session 1, W3–W6 for Session 2. Work them out, enter each step, and reveal the solution one step at a time.", "yel", big=True)
+    names = [d["title"] for d in WB]
+    pick = st.selectbox("Problem", names, key="wbp_pick")
+    d = WB[names.index(pick)]; sid = d["sheet"].split()[0]
+    sticky_md(f"**{d['title']}**\n\n{d['text']}", "org")
+    st.dataframe(pd.DataFrame([(a, _given(v, f)) for a, v, f in d["inp"]], columns=["Given", "Value"]), hide_index=True, width="stretch")
+    cols = st.columns(2)
+    for i, s_ in enumerate(d["steps"]):
+        with cols[i % 2]:
+            wb_check(f"wb_{sid}_{s_['k']}", f"{i + 1}. {s_['label']}", s_["ans"], s_["fmt"] in _PCT)
+            with st.expander("Hint"): st.caption(s_["hint"])
+    stepper(f"wbs_{sid}", [f"<b>{s_['label']}.</b> {s_['why']}" for s_ in d["steps"]])
+    sticky("💡 " + d["lesson"], "grn", big=True)
+
+
+def oc_ccc_svg(h, w_, dl):
+    W, X0, top = 900, 30, 20
+    oc = h + w_; span = max(oc, dl, 1); sc = (W - 2 * X0) / span
+    def bar(x, y, wd, col, txt):
+        if wd <= 0: return ""
+        return (f"<rect x='{x:.1f}' y='{y}' width='{wd:.1f}' height='34' rx='4' fill='{col}'/>"
+                f"<text x='{x + wd / 2:.1f}' y='{y + 23}' font-size='16' font-weight='700' fill='#fff' text-anchor='middle'>{txt if wd > 120 else ''}</text>")
+    d = min(dl, oc); cc = oc - dl
+    out = [f"<svg viewBox='0 0 {W} 170' width='100%' xmlns='http://www.w3.org/2000/svg' font-family='Calibri, Arial'>",
+           bar(X0, top, h * sc, '#213F9A', f'Hold = DIO {h}'), bar(X0 + h * sc, top, w_ * sc, '#B05C1A', f'Wait = DSO {w_}'),
+           f"<text x='{X0}' y='{top - 4}' font-size='14' fill='#33384D'>Operating cycle: {oc} days</text>",
+           bar(X0, top + 62, dl * sc, '#1E7A45', f'Delay = DPO {dl}: supplier'),
+           bar(X0 + dl * sc, top + 62, max(cc, 0) * sc, '#D4801F', f'CCC {cc} days: our own money'),
+           f"<text x='{X0}' y='{top + 120}' font-size='14' fill='#5B6075'>▲ buy stock (day 0)</text>",
+           f"<text x='{X0 + d * sc:.1f}' y='{top + 140}' font-size='14' fill='#5B6075'>▲ pay supplier (day {dl})</text>",
+           f"<text x='{W - X0}' y='{top + 120}' font-size='14' fill='#5B6075' text-anchor='end'>customer pays (day {oc}) ▲</text>"]
+    if cc < 0:
+        out.append(f"<text x='{W / 2}' y='{top + 160}' font-size='15' font-weight='700' fill='#B03030' text-anchor='middle'>Negative cash cycle: suppliers fund the business for {-cc} days</text>")
+    out.append("</svg>")
+    return "".join(out)
+
+
+def framework_tab():
+    pin("Start here: profit is not cash")
+    sticky("<b>Kaveri Kurtis spends ₹5 lakh making festive kurtas and sells them for ₹8 lakh: a ₹3 lakh profit.</b> "
+           "But the retail chain pays in 60 days, the fabric mill wants its money in 15, the tailors want wages on Saturday, and the electricity bill is due today. "
+           "<b>Why can't a profitable Kaveri pay its electricity bill?</b>", "yel", big=True)
+    with st.expander("Show the answer"):
+        sticky("Because the ₹3 lakh profit isn't in the bank: it's sitting with the retail chain. <b>Profit is not cash. Cash keeps the business alive.</b> "
+               "Working capital is the money that fills the gap between paying for things and getting paid for them.", "grn")
+    pin("Two kinds of money, three gaps")
+    trail([("<b>Fixed capital</b> builds the business: land, building, machines. <b>Working capital</b> runs it: stock, wages, credit to customers. (The car and its fuel.)", "blue"),
+           ("<b>Three gaps:</b> buy before you make · make before you sell · sell before you're paid. If they all happened on the same day, you'd need no working capital.", "org"),
+           ("<b>Gross WC</b> = current assets. <b>Net WC</b> = current assets − current liabilities: the part you fund yourself.", "grn")])
+    pin("The standard formula, and how to remember it")
+    trail([("<b>HOLD = DIO</b><br>Days Inventory Outstanding<br><b>Inventory ÷ COGS × 360</b><br><i>Raw material + WIP + finished goods. Inventory traps your money.</i>", "blue"),
+           ("<b>WAIT = DSO</b><br>Days Sales Outstanding<br><b>Receivables ÷ Sales × 360</b><br><i>Sales on credit delay your money.</i>", "org"),
+           ("<b>DELAY = DPO</b><br>Days Payables Outstanding<br><b>Payables ÷ Purchases × 360</b><br><i>Payables finance your money.</i>", "grn")])
+    st.latex(r"\textbf{Operating cycle (OC)} = \text{DIO} + \text{DSO} \qquad (\text{Hold} + \text{Wait})")
+    st.latex(r"\textbf{Cash conversion cycle (CCC)} = \text{DIO} + \text{DSO} - \text{DPO} = \text{OC} - \text{DPO} \qquad (\text{Hold} + \text{Wait} - \text{Delay})")
+    st.latex(r"\textbf{Net working capital} = \text{Current assets} - \text{Current liabilities};\ \ \text{operating part} = \text{Inventory} + \text{Receivables} - \text{Payables}")
+    sticky("<b>Remember I · S · P</b>, the middle letters of D<b>I</b>O, D<b>S</b>O, D<b>P</b>O, in the order cash moves: "
+           "<b>I</b>nventory traps cash, <b>S</b>ales on credit delay it, <b>P</b>ayables finance it, so payables carry the minus.", "pink", big=True)
+    sticky("<b>One rule for denominators:</b> cost things ÷ cost flows; sales things ÷ sales. Some books use 365 days and COGS for DPO; this course uses 360 days and purchases.", "yel")
+    pin("Try it: Kaveri Kurtis")
+    c1, c2, c3 = st.columns(3)
+    h = c1.slider("Hold = DIO (days)", 20, 80, 48, key="fw_h"); w_ = c2.slider("Wait = DSO (days)", 10, 90, 45, key="fw_w"); dl = c3.slider("Delay = DPO (days)", 0, 60, 30, key="fw_d")
+    oc_ = h + w_; cc_ = oc_ - dl; tied = 7500 / 360 * cc_
+    m0, m1, m2, m3 = st.columns(4)
+    m0.metric("Operating cycle", f"{oc_} days", f"{oc_ - 93:+d} vs today", delta_color="inverse")
+    m1.metric("Cash conversion cycle", f"{cc_} days", f"{cc_ - 63:+d} vs today", delta_color="inverse")
+    m2.metric("Money tied up (₹ lakh)", f"{tied:,.1f}", f"{tied - 1312.5:+,.1f}", delta_color="inverse")
+    m3.metric("Interest a year at 11% (₹ lakh)", f"{tied * 0.11:,.1f}", f"{(tied - 1312.5) * 0.11:+,.1f}", delta_color="inverse")
+    pin("Operating cycle vs cash conversion cycle")
+    svg(oc_ccc_svg(h, w_, dl))
+    st.dataframe(pd.DataFrame([
+        ("Formula", "DIO + DSO", "DIO + DSO − DPO"),
+        ("In our words", "Hold + Wait", "Hold + Wait − Delay"),
+        ("Clock runs", "buy stock → customer pays", "pay supplier → customer pays"),
+        ("It answers", "How long is one round of the business?", "How long is OUR money stuck?"),
+        ("Kaveri today", "48 + 45 = 93 days", "48 + 45 − 30 = 63 days"),
+        ("With your sliders", f"{h} + {w_} = {oc_} days", f"{h} + {w_} − {dl} = {cc_} days")],
+        columns=["", "Operating cycle", "Cash conversion cycle"]), hide_index=True, width="stretch")
+    sticky("<b>CCC = OC − DPO.</b> Supplier credit is the only difference. Move the Delay slider: the operating cycle doesn't change, only the cash cycle does. "
+           "If DPO is longer than the operating cycle, the cash cycle turns negative: suppliers fund the whole business (supermarkets, quick commerce).", "grn")
+    pin("Always state your valuation basis")
+    sticky("In a working capital statement, say how you valued each item: finished goods at <b>total cost</b> or <b>cash cost</b> (without depreciation); "
+           "debtors at <b>selling price</b> or <b>at cost</b>; and, if part of sales is for cash, debtors on <b>credit sales only</b>. "
+           "Different bases give different (all defensible) answers. Examiners and banks want to see which one you used.", "org")
+    pin("To free cash, STOP")
+    trail([("<b>S</b>tock less<br>cuts Hold", "blue"), ("<b>T</b>ake payment faster<br>cuts Wait", "org"), ("<b>O</b>btain longer credit<br>stretches Delay", "grn"), ("<b>P</b>rice discounts right<br>take or offer only if it pays", "pink")])
+    sticky("But don't squeeze too hard: the goal is <b>optimum</b> working capital, not minimum. Try the 🎮 CFO game.", "yel")
+
+
+GAME = dict(hold={38: "Risk of running out of kurtas in the Diwali rush", 48: "Today", 58: "Safe; wider choice for buyers"},
+            wait={30: "One big chain moves 10% of its orders to a rival", 45: "Today", 60: "Chains order 5% more"},
+            delay={20: "Mill gives you priority delivery", 30: "Today", 45: "Mill raises fabric prices by 1%"})
+
+
+def game_result(h, w_, dl):
+    cc_ = h + w_ - dl; tied = 7500 / 360 * cc_
+    interest = -(tied - 1312.5) * 0.11
+    sales_chg = -0.10 if w_ == 30 else (0.05 if w_ == 60 else 0)
+    margin = 10800 * sales_chg * 0.30
+    fabric = -0.01 * 3600 if dl == 45 else 0
+    return dict(cc=cc_, tied=tied, interest=interest, margin=margin, fabric=fabric, net=interest + margin + fabric)
+
+
+def game_tab():
+    pin("CFO game: you're Kaveri's CFO")
+    sticky("Choose how many days to <b>Hold</b> stock, how long to let retail chains <b>Wait</b>, and how long to <b>Delay</b> paying the fabric mill. "
+           "Each choice has a side effect. The winner isn't the shortest cycle: it's the best <b>net yearly gain</b>. "
+           "(₹ lakh; COGS ₹7,500 a year, so each day of cash cycle ties up ₹20.83 lakh; interest 11%; 30% margin on sales won or lost.)", "yel", big=True)
+    c1, c2, c3 = st.columns(3)
+    with c1: h = st.radio("Hold (stock days)", [38, 48, 58], index=1, key="g_h", format_func=lambda v: f"{v} days: {GAME['hold'][v]}")
+    with c2: w_ = st.radio("Wait (debtor days)", [30, 45, 60], index=1, key="g_w", format_func=lambda v: f"{v} days: {GAME['wait'][v]}")
+    with c3: dl = st.radio("Delay (creditor days)", [20, 30, 45], index=1, key="g_d", format_func=lambda v: f"{v} days: {GAME['delay'][v]}")
+    r = game_result(h, w_, dl)
+    m = st.columns(4)
+    m[0].metric("Cash cycle", f"{r['cc']} days", f"{r['cc'] - 63:+d} vs today", delta_color="inverse")
+    m[1].metric("Interest effect", f"{r['interest']:+,.1f}")
+    m[2].metric("Margin effect", f"{r['margin']:+,.1f}")
+    m[3].metric("Fabric price effect", f"{r['fabric']:+,.1f}")
+    (st.success if r["net"] > 1 else st.error if r["net"] < -1 else st.info)(f"Net yearly gain vs today: {'+' if r['net'] >= 0 else '−'}₹{abs(r['net']):,.1f} lakh" + ("  ·  ⚠️ stock-out risk before Diwali" if h == 38 else ""))
+    with st.expander("How is this worked out?"):
+        st.markdown(f"Money tied up = 7,500 ÷ 360 × {r['cc']} = **₹{r['tied']:,.1f} lakh** (today ₹1,312.5 lakh). Interest effect = −(change) × 11%. "
+                    "Margin effect = sales ₹10,800 lakh × change in orders × 30%. Fabric effect = −1% × ₹3,600 lakh if Delay is 45.")
+    pin("Three typical teams")
+    rows = []
+    for name, (a, b, c) in [("Squeeze everyone", (38, 30, 45)), ("Stretch suppliers only", (48, 45, 45)), ("Today", (48, 45, 30)), ("Generous credit", (48, 60, 30))]:
+        g = game_result(a, b, c); rows.append((name, a, b, c, g["cc"], round(g["net"], 1)))
+    st.dataframe(pd.DataFrame(rows, columns=["Team", "Hold", "Wait", "Delay", "Cash cycle", "Net yearly gain (₹ lakh)"]), hide_index=True, width="stretch")
+    sticky("The shortest cycle loses, squeezing suppliers is about break-even, and the longest cycle can win. <b>Optimum, not minimum.</b> "
+           "(Simplification: extra sales also need a little more working capital; the ranking doesn't change.)", "grn", big=True)
+
+
 st.title("Working Capital Management")
 st.markdown("<div style='font-size:1.15rem;color:#B05C1A;font-weight:600;margin-top:-12px'>Dr. Shalini Velappan · IIM Tiruchirappalli</div>", unsafe_allow_html=True)
 st.markdown(STICKY_CSS, unsafe_allow_html=True)
 st.markdown("The money stuck between paying suppliers and getting paid by customers: how long it's stuck, how much is needed, and how to fund it.")
 
-tabs = st.tabs(["📘 Learn the concepts", "📄 Mini cases", "🔄 Cash cycle lab", "🏭 Projection builder", "✏️ Practice problems", "🎓 Classroom"])
+tabs = st.tabs(["🧭 Start here: DIO · DSO · DPO", "📘 Learn the concepts", "📄 Mini cases", "🔄 Cash cycle lab", "🏭 Projection builder", "🎮 CFO game", "✏️ Practice problems", "🎓 Classroom"])
 with tabs[0]:
-    concepts_tab()
+    framework_tab()
 with tabs[1]:
-    cases_tab()
+    concepts_tab()
 with tabs[2]:
-    lab_tab()
+    cases_tab()
 with tabs[3]:
-    builder_tab()
+    lab_tab()
 with tabs[4]:
-    practice_tab()
+    builder_tab()
 with tabs[5]:
+    game_tab()
+with tabs[6]:
+    workbook_problems()
+    st.divider()
+    practice_tab()
+with tabs[7]:
     classroom_tab()
 
 st.divider()
