@@ -1,0 +1,950 @@
+[
+{
+"sheet": "W1 Kaveri cycle",
+"topic": "Session 1 · The cycle",
+"title": "W1 · How long is Kaveri Kurtis's cash stuck, and how much does that cost?",
+"text": "Kaveri Kurtis Pvt Ltd (Tiruppur kurta maker; ₹ lakh; 360-day year). Average balances: fabric 300, kurtas being stitched (WIP) 120, finished kurtas 250, debtors 1,350, creditors 300. Yearly: fabric used 3,600 (purchases assumed equal), production cost 7,200, cost of goods sold 7,500, sales 10,800. Find each stage's days, DIO, DSO and DPO, the operating cycle and the cash conversion cycle, and working capital by both methods. Then: if debtor days fell from 45 to 30, how much cash is freed, and what is the yearly saving at 11%?",
+"lesson": "OC = DIO + DSO; CCC = DIO + DSO − DPO = OC − DPO (Hold + Wait − Delay); working capital = Hold + Owed − Owe, and always state your valuation basis. Every day you take out of the cycle frees a day of sales in cash (to free cash, STOP: Stock less, Take payment faster, Obtain longer credit, Price discounts right).",
+"inp": [
+[
+"Average fabric stock",
+300,
+"#,##0.00"
+],
+[
+"Average WIP",
+120,
+"#,##0.00"
+],
+[
+"Average finished kurtas",
+250,
+"#,##0.00"
+],
+[
+"Average debtors",
+1350,
+"#,##0.00"
+],
+[
+"Average creditors",
+300,
+"#,##0.00"
+],
+[
+"Fabric used (consumption)",
+3600,
+"#,##0.00"
+],
+[
+"Production cost",
+7200,
+"#,##0.00"
+],
+[
+"Cost of goods sold",
+7500,
+"#,##0.00"
+],
+[
+"Sales",
+10800,
+"#,##0.00"
+],
+[
+"Target debtor days",
+30,
+"0"
+],
+[
+"Interest rate",
+0.11,
+"0.00%"
+]
+],
+"steps": [
+{
+"k": "rmd",
+"label": "Hold · fabric (raw material) days",
+"hint": "Avg RM ÷ consumption × 360",
+"fmt": "0.00",
+"why": "300 ÷ 3,600 × 360 = 30 days.",
+"ans": 30
+},
+{
+"k": "wipd",
+"label": "Hold · WIP days",
+"hint": "Avg WIP ÷ production cost × 360",
+"fmt": "0.00",
+"why": "120 ÷ 7,200 × 360 = 6 days.",
+"ans": 6
+},
+{
+"k": "fgd",
+"label": "Hold · finished-goods days",
+"hint": "Avg FG ÷ COGS × 360",
+"fmt": "0.00",
+"why": "250 ÷ 7,500 × 360 = 12 days.",
+"ans": 12
+},
+{
+"k": "hold",
+"label": "HOLD = DIO (days inventory outstanding)",
+"hint": "RM + WIP + FG days",
+"fmt": "0.00",
+"why": "30 + 6 + 12 = 48 days: inventory traps your money.",
+"ans": 48
+},
+{
+"k": "dd",
+"label": "WAIT = DSO (days sales outstanding)",
+"hint": "Avg debtors ÷ sales × 360",
+"fmt": "0.00",
+"why": "1,350 ÷ 10,800 × 360 = 45 days: sales on credit delay your money.",
+"ans": 45
+},
+{
+"k": "oc",
+"label": "Operating cycle, OC (days)",
+"hint": "DIO + DSO (Hold + Wait)",
+"fmt": "0.00",
+"why": "48 + 45 = 93 days: buy fabric (day 0) to customer pays (day 93).",
+"ans": 93
+},
+{
+"k": "cd",
+"label": "DELAY = DPO (days payables outstanding)",
+"hint": "Avg creditors ÷ purchases × 360",
+"fmt": "0.00",
+"why": "300 ÷ 3,600 × 360 = 30 days: payables finance your money (purchases assumed equal to fabric used).",
+"ans": 30
+},
+{
+"k": "cc",
+"label": "Cash conversion cycle, CCC (days)",
+"hint": "DIO + DSO − DPO = OC − DPO",
+"fmt": "0.00",
+"why": "93 − 30 = 63 days: pay the mill (day 30) to customer pays (day 93). This is the part Kaveri finances itself.",
+"ans": 63
+},
+{
+"k": "sup",
+"label": "Share of the operating cycle funded by suppliers",
+"hint": "DPO ÷ OC",
+"fmt": "0.00%",
+"why": "30 ÷ 93 = 32.3%: the mill funds about a third of the cycle. Supplier credit is the only difference between OC and CCC.",
+"ans": 0.3225806451612903
+},
+{
+"k": "wca",
+"label": "Working capital, cash-cycle method",
+"hint": "COGS × cash cycle ÷ 360",
+"fmt": "#,##0.00",
+"why": "7,500 × 63 ÷ 360 = ₹1,312.5 lakh: every day valued at cost.",
+"ans": 1312.5
+},
+{
+"k": "wcb",
+"label": "Working capital: Hold + Owed − Owe",
+"hint": "Stocks + debtors − creditors",
+"fmt": "#,##0.00",
+"why": "300 + 120 + 250 + 1,350 − 300 = ₹1,720 lakh. The ₹407.5 lakh gap is mostly the profit margin inside debtors (at sales value, not cost).",
+"ans": 1720
+},
+{
+"k": "free",
+"label": "Cash freed if debtor days fall to 30",
+"hint": "Sales ÷ 360 × days saved",
+"fmt": "#,##0.00",
+"why": "₹30 lakh of sales a day × 15 days = ₹450 lakh, released once.",
+"ans": 450
+},
+{
+"k": "sav",
+"label": "Yearly interest saving",
+"hint": "Cash freed × interest rate",
+"fmt": "#,##0.00",
+"why": "450 × 11% = ₹49.5 lakh a year, every year.",
+"ans": 49.5
+}
+]
+},
+{
+"sheet": "W2 ABCL",
+"topic": "Session 1 · The cycle",
+"title": "W2 · ABCL Mfg Co: what are its operating cycle, cash cycle and working capital need?",
+"text": "From the books of ABCL Mfg Co (₹'000): average debtors 480; raw material consumption 4,400; total production cost 10,000; total cost of goods sold 10,500; sales 16,000. Average stock: raw material 320, work in progress 350, finished goods 260. Suppliers allow 16 days' credit on average. Use a 360-day year. Compute the operating cycle, the cash cycle, the number of cycles a year and the working capital requirement.",
+"lesson": "Use the right denominator for each stage: consumption, production cost, COGS, sales. State which working capital method you use.",
+"inp": [
+[
+"Average debtors",
+480,
+"#,##0.00"
+],
+[
+"Raw material consumption",
+4400,
+"#,##0.00"
+],
+[
+"Total production cost",
+10000,
+"#,##0.00"
+],
+[
+"Total cost of goods sold",
+10500,
+"#,##0.00"
+],
+[
+"Sales",
+16000,
+"#,##0.00"
+],
+[
+"Average raw material stock",
+320,
+"#,##0.00"
+],
+[
+"Average WIP",
+350,
+"#,##0.00"
+],
+[
+"Average finished goods",
+260,
+"#,##0.00"
+],
+[
+"Supplier credit (days)",
+16,
+"0"
+]
+],
+"steps": [
+{
+"k": "rmd",
+"label": "Raw material days",
+"hint": "Avg RM ÷ consumption × 360",
+"fmt": "0.00",
+"why": "320 ÷ 4,400 × 360 = 26.18 days.",
+"ans": 26.1818181818182
+},
+{
+"k": "wipd",
+"label": "WIP days",
+"hint": "Avg WIP ÷ production cost × 360",
+"fmt": "0.00",
+"why": "350 ÷ 10,000 × 360 = 12.60 days.",
+"ans": 12.6
+},
+{
+"k": "fgd",
+"label": "Finished-goods days",
+"hint": "Avg FG ÷ COGS × 360",
+"fmt": "0.00",
+"why": "260 ÷ 10,500 × 360 = 8.91 days.",
+"ans": 8.91428571428572
+},
+{
+"k": "hold",
+"label": "HOLD = DIO",
+"hint": "RM + WIP + FG days",
+"fmt": "0.00",
+"why": "26.18 + 12.60 + 8.91 = 47.70 days.",
+"ans": 47.6961038961039
+},
+{
+"k": "dd",
+"label": "WAIT = DSO",
+"hint": "Avg debtors ÷ sales × 360",
+"fmt": "0.00",
+"why": "480 ÷ 16,000 × 360 = 10.80 days.",
+"ans": 10.8
+},
+{
+"k": "oc",
+"label": "Operating cycle, OC (days)",
+"hint": "DIO + DSO",
+"fmt": "0.00",
+"why": "47.70 + 10.80 = 58.50 days.",
+"ans": 58.4961038961039
+},
+{
+"k": "cc",
+"label": "Cash conversion cycle, CCC (days)",
+"hint": "OC − DPO (supplier credit days)",
+"fmt": "0.00",
+"why": "58.50 − 16 = 42.50 days.",
+"ans": 42.4961038961039
+},
+{
+"k": "n",
+"label": "Cycles a year",
+"hint": "360 ÷ cash cycle",
+"fmt": "0.00",
+"why": "360 ÷ 42.50 = 8.47 times a year.",
+"ans": 8.47136483100055
+},
+{
+"k": "wca",
+"label": "Working capital, cash-cycle method (₹'000)",
+"hint": "COGS × cash cycle ÷ 360",
+"fmt": "#,##0.00",
+"why": "10,500 × 42.50 ÷ 360 ≈ ₹1,239.5 thousand (equivalently COGS ÷ cycles a year).",
+"ans": 1239.4696969697
+},
+{
+"k": "crd",
+"label": "Creditors (₹'000)",
+"hint": "Consumption × credit days ÷ 360",
+"fmt": "#,##0.00",
+"why": "4,400 × 16 ÷ 360 = ₹195.56 thousand (purchases assumed equal to consumption).",
+"ans": 195.555555555556
+},
+{
+"k": "wcb",
+"label": "Working capital, item by item (₹'000)",
+"hint": "Stocks + debtors − creditors",
+"fmt": "#,##0.00",
+"why": "320 + 350 + 260 + 480 − 195.56 = ₹1,214.44 thousand. Close to (a): here debtors are only 11 days, so the margin inside them is small.",
+"ans": 1214.44444444444
+}
+]
+},
+{
+"sheet": "W3 Madura P&L",
+"topic": "Session 2 · Planning and financing",
+"title": "W3 · Madura Garments (I): what profit will the new fabric project make in its first two years?",
+"text": "Madura Garments Ltd is launching a new fabric. At full capacity of 24,000 metres a year, cost per metre: material ₹80, labour and variable expenses ₹40, fixed manufacturing and admin ₹20, depreciation ₹10 (total ₹150). Selling price ₹200 a metre; selling expenses ₹10 a metre at full capacity, of which 80% is variable. Year 1: produce 15,000 m, sell 14,000 m. Year 2: produce 20,000 m, sell 18,000 m. Closing stock is valued at that year's cost of production per metre (FIFO). Prepare the projected profit and loss for both years.",
+"lesson": "Fixed costs per metre fall as output rises, so unit cost and closing-stock values change each year. Value stock at that year's cost of production.",
+"inp": [
+[
+"Capacity (metres)",
+24000,
+"#,##0"
+],
+[
+"Selling price per metre",
+200,
+"\"₹\"#,##0"
+],
+[
+"Material per metre",
+80,
+"\"₹\"#,##0"
+],
+[
+"Labour and variable per metre",
+40,
+"\"₹\"#,##0"
+],
+[
+"Fixed mfg and admin per metre at capacity",
+20,
+"\"₹\"#,##0"
+],
+[
+"Depreciation per metre at capacity",
+10,
+"\"₹\"#,##0"
+],
+[
+"Selling expenses per metre at capacity",
+10,
+"\"₹\"#,##0"
+],
+[
+"Variable share of selling",
+0.8,
+"0.00%"
+],
+[
+"Year 1 production (m)",
+15000,
+"#,##0"
+],
+[
+"Year 1 sales (m)",
+14000,
+"#,##0"
+],
+[
+"Year 2 production (m)",
+20000,
+"#,##0"
+],
+[
+"Year 2 sales (m)",
+18000,
+"#,##0"
+]
+],
+"steps": [
+{
+"k": "fm",
+"label": "Fixed mfg and admin a year (₹)",
+"hint": "Per metre at capacity × capacity",
+"fmt": "\"₹\"#,##0",
+"why": "20 × 24,000 = ₹4,80,000: fixed, whatever the output.",
+"ans": 480000
+},
+{
+"k": "dp",
+"label": "Depreciation a year (₹)",
+"hint": "Per metre at capacity × capacity",
+"fmt": "\"₹\"#,##0",
+"why": "10 × 24,000 = ₹2,40,000.",
+"ans": 240000
+},
+{
+"k": "fs",
+"label": "Fixed selling a year (₹)",
+"hint": "Selling × (1 − variable share) × capacity",
+"fmt": "\"₹\"#,##0",
+"why": "₹2 × 24,000 = ₹48,000.",
+"ans": 48000
+},
+{
+"k": "vs",
+"label": "Variable selling per metre sold (₹)",
+"hint": "Selling × variable share",
+"fmt": "\"₹\"#,##0.00",
+"why": "₹10 × 80% = ₹8.",
+"ans": 8
+},
+{
+"k": "cp1",
+"label": "Year 1 cost of production (₹)",
+"hint": "Production × (material + labour) + fixed + depreciation",
+"fmt": "\"₹\"#,##0",
+"why": "15,000 × 120 + 4,80,000 + 2,40,000 = ₹25,20,000.",
+"ans": 2520000
+},
+{
+"k": "u1",
+"label": "Year 1 cost per metre (₹)",
+"hint": "Cost of production ÷ production",
+"fmt": "\"₹\"#,##0.00",
+"why": "25,20,000 ÷ 15,000 = ₹168, not ₹150: fixed costs are spread over fewer metres.",
+"ans": 168
+},
+{
+"k": "cs1",
+"label": "Year 1 closing stock (₹)",
+"hint": "(Production − sales) × cost per metre",
+"fmt": "\"₹\"#,##0",
+"why": "1,000 m × ₹168 = ₹1,68,000.",
+"ans": 168000
+},
+{
+"k": "cg1",
+"label": "Year 1 cost of goods sold (₹)",
+"hint": "Cost of production − closing stock",
+"fmt": "\"₹\"#,##0",
+"why": "25,20,000 − 1,68,000 = ₹23,52,000.",
+"ans": 2352000
+},
+{
+"k": "se1",
+"label": "Year 1 selling expenses (₹)",
+"hint": "Sales × variable selling + fixed selling",
+"fmt": "\"₹\"#,##0",
+"why": "14,000 × 8 + 48,000 = ₹1,60,000.",
+"ans": 160000
+},
+{
+"k": "p1",
+"label": "Year 1 profit before tax (₹)",
+"hint": "Revenue − COGS − selling",
+"fmt": "\"₹\"#,##0",
+"why": "28,00,000 − 23,52,000 − 1,60,000 = ₹2,88,000.",
+"ans": 288000
+},
+{
+"k": "cp2",
+"label": "Year 2 cost of production (₹)",
+"hint": "Production × (material + labour) + fixed + depreciation",
+"fmt": "\"₹\"#,##0",
+"why": "20,000 × 120 + 7,20,000 = ₹31,20,000.",
+"ans": 3120000
+},
+{
+"k": "u2",
+"label": "Year 2 cost per metre (₹)",
+"hint": "Cost of production ÷ production",
+"fmt": "\"₹\"#,##0.00",
+"why": "31,20,000 ÷ 20,000 = ₹156: higher output, lower unit cost.",
+"ans": 156
+},
+{
+"k": "cs2",
+"label": "Year 2 closing stock (₹)",
+"hint": "(Opening units + production − sales) × Year 2 cost per metre",
+"fmt": "\"₹\"#,##0",
+"why": "(1,000 + 20,000 − 18,000) = 3,000 m × ₹156 = ₹4,68,000.",
+"ans": 468000
+},
+{
+"k": "cg2",
+"label": "Year 2 cost of goods sold (₹)",
+"hint": "Opening stock + cost of production − closing stock",
+"fmt": "\"₹\"#,##0",
+"why": "1,68,000 + 31,20,000 − 4,68,000 = ₹28,20,000.",
+"ans": 2820000
+},
+{
+"k": "se2",
+"label": "Year 2 selling expenses (₹)",
+"hint": "Sales × variable selling + fixed selling",
+"fmt": "\"₹\"#,##0",
+"why": "18,000 × 8 + 48,000 = ₹1,92,000.",
+"ans": 192000
+},
+{
+"k": "p2",
+"label": "Year 2 profit before tax (₹)",
+"hint": "Revenue − COGS − selling",
+"fmt": "\"₹\"#,##0",
+"why": "36,00,000 − 28,20,000 − 1,92,000 = ₹5,88,000: more than double, on 29% more sales. That's operating leverage.",
+"ans": 588000
+}
+]
+},
+{
+"sheet": "W4 Madura WC",
+"topic": "Session 2 · Planning and financing",
+"title": "W4 · Madura Garments (II): how much working capital will the project need?",
+"text": "Continue Madura Garments (use your answers from W3, given below). Assumptions: raw material stock 3 months of the year's consumption; WIP nil; debtors 1 month of sales; cash ₹20,000; creditors for raw material 2 months of purchases; creditors for expenses 1 month of cash expenses (labour, fixed mfg and admin, selling; depreciation is not a cash expense). Value finished goods at total cost and debtors at sales value. Prepare the projected working capital statement for both years.",
+"lesson": "Build the statement item by item. Two classic slips: using consumption instead of purchases, and putting depreciation into creditors for expenses.",
+"inp": [
+[
+"Year 1 production (m)",
+15000,
+"#,##0"
+],
+[
+"Year 2 production (m)",
+20000,
+"#,##0"
+],
+[
+"Year 1 sales (m)",
+14000,
+"#,##0"
+],
+[
+"Year 2 sales (m)",
+18000,
+"#,##0"
+],
+[
+"Selling price per metre",
+200,
+"\"₹\"#,##0"
+],
+[
+"Material per metre",
+80,
+"\"₹\"#,##0"
+],
+[
+"Labour and variable per metre",
+40,
+"\"₹\"#,##0"
+],
+[
+"Fixed mfg and admin a year (from W3)",
+480000,
+"\"₹\"#,##0"
+],
+[
+"Year 1 selling expenses (from W3)",
+160000,
+"\"₹\"#,##0"
+],
+[
+"Year 2 selling expenses (from W3)",
+192000,
+"\"₹\"#,##0"
+],
+[
+"Year 1 closing finished goods (from W3)",
+168000,
+"\"₹\"#,##0"
+],
+[
+"Year 2 closing finished goods (from W3)",
+468000,
+"\"₹\"#,##0"
+],
+[
+"Raw material stock (months)",
+3,
+"0"
+],
+[
+"Debtors (months)",
+1,
+"0"
+],
+[
+"Creditors for material (months)",
+2,
+"0"
+],
+[
+"Creditors for expenses (months)",
+1,
+"0"
+],
+[
+"Cash balance",
+20000,
+"\"₹\"#,##0"
+]
+],
+"steps": [
+{
+"k": "rm1",
+"label": "Year 1 raw material stock (₹)",
+"hint": "Consumption × months ÷ 12",
+"fmt": "\"₹\"#,##0",
+"why": "15,000 × 80 = ₹12,00,000 used; × 3 ÷ 12 = ₹3,00,000.",
+"ans": 300000
+},
+{
+"k": "rm2",
+"label": "Year 2 raw material stock (₹)",
+"hint": "Consumption × months ÷ 12",
+"fmt": "\"₹\"#,##0",
+"why": "₹16,00,000 used; × 3 ÷ 12 = ₹4,00,000.",
+"ans": 400000
+},
+{
+"k": "db1",
+"label": "Year 1 debtors (₹)",
+"hint": "Sales value × months ÷ 12",
+"fmt": "\"₹\"#,##0",
+"why": "28,00,000 ÷ 12 = ₹2,33,333.",
+"ans": 233333.333333333
+},
+{
+"k": "db2",
+"label": "Year 2 debtors (₹)",
+"hint": "Sales value × months ÷ 12",
+"fmt": "\"₹\"#,##0",
+"why": "36,00,000 ÷ 12 = ₹3,00,000.",
+"ans": 300000
+},
+{
+"k": "ca1",
+"label": "Year 1 current assets (₹)",
+"hint": "RM + FG + debtors + cash",
+"fmt": "\"₹\"#,##0",
+"why": "3,00,000 + 1,68,000 + 2,33,333 + 20,000 = ₹7,21,333.",
+"ans": 721333.333333333
+},
+{
+"k": "ca2",
+"label": "Year 2 current assets (₹)",
+"hint": "RM + FG + debtors + cash",
+"fmt": "\"₹\"#,##0",
+"why": "4,00,000 + 4,68,000 + 3,00,000 + 20,000 = ₹11,88,000.",
+"ans": 1188000
+},
+{
+"k": "pu1",
+"label": "Year 1 purchases (₹)",
+"hint": "Consumption + closing RM − opening RM",
+"fmt": "\"₹\"#,##0",
+"why": "12,00,000 + 3,00,000 − 0 = ₹15,00,000. Purchases ≠ consumption.",
+"ans": 1500000
+},
+{
+"k": "pu2",
+"label": "Year 2 purchases (₹)",
+"hint": "Consumption + closing RM − opening RM",
+"fmt": "\"₹\"#,##0",
+"why": "16,00,000 + 4,00,000 − 3,00,000 = ₹17,00,000.",
+"ans": 1700000
+},
+{
+"k": "cr1",
+"label": "Year 1 creditors for material (₹)",
+"hint": "Purchases × months ÷ 12",
+"fmt": "\"₹\"#,##0",
+"why": "15,00,000 × 2 ÷ 12 = ₹2,50,000.",
+"ans": 250000
+},
+{
+"k": "cr2",
+"label": "Year 2 creditors for material (₹)",
+"hint": "Purchases × months ÷ 12",
+"fmt": "\"₹\"#,##0",
+"why": "17,00,000 × 2 ÷ 12 = ₹2,83,333.",
+"ans": 283333.333333333
+},
+{
+"k": "ce1",
+"label": "Year 1 creditors for expenses (₹)",
+"hint": "(Labour + fixed + selling) × months ÷ 12",
+"fmt": "\"₹\"#,##0",
+"why": "(6,00,000 + 4,80,000 + 1,60,000) ÷ 12 = ₹1,03,333. No depreciation: nobody is owed money for it.",
+"ans": 103333.333333333
+},
+{
+"k": "ce2",
+"label": "Year 2 creditors for expenses (₹)",
+"hint": "(Labour + fixed + selling) × months ÷ 12",
+"fmt": "\"₹\"#,##0",
+"why": "(8,00,000 + 4,80,000 + 1,92,000) ÷ 12 = ₹1,22,667.",
+"ans": 122666.666666667
+},
+{
+"k": "nw1",
+"label": "Year 1 net working capital (₹)",
+"hint": "Current assets − current liabilities",
+"fmt": "\"₹\"#,##0",
+"why": "7,21,333 − 3,53,333 = ₹3,68,000.",
+"ans": 368000
+},
+{
+"k": "nw2",
+"label": "Year 2 net working capital (₹)",
+"hint": "Current assets − current liabilities",
+"fmt": "\"₹\"#,##0",
+"why": "11,88,000 − 4,06,000 = ₹7,82,000. On a cash-cost basis (FG without depreciation) it would be ₹3,52,000 and ₹7,46,000: state your basis.",
+"ans": 782000
+}
+]
+},
+{
+"sheet": "W5 Financing",
+"topic": "Session 2 · Planning and financing",
+"title": "W5 · How should Kaveri Kurtis finance its festive-season working capital?",
+"text": "Kaveri Kurtis (₹ lakh): fixed assets 2,000. Current assets never fall below 1,500 (permanent) and peak at 2,600 before Diwali; on average across the year, temporary current assets are 550. Long-term funds cost 12%; short-term bank finance costs 9%; surplus cash can be parked at 6%. Compare the yearly financing cost of three approaches: matching (long-term = fixed + permanent; short-term for temporary), conservative (long-term funds cover the peak too) and aggressive (long-term funds = fixed assets + 1,000 only; the rest short-term).",
+"lesson": "Matching: fund permanent needs long-term and temporary needs short-term. Conservative buys safety; aggressive buys cheapness with rollover risk.",
+"inp": [
+[
+"Fixed assets",
+2000,
+"#,##0.00"
+],
+[
+"Permanent current assets",
+1500,
+"#,##0.00"
+],
+[
+"Peak current assets",
+2600,
+"#,##0.00"
+],
+[
+"Average temporary current assets",
+550,
+"#,##0.00"
+],
+[
+"Cost of long-term funds",
+0.12,
+"0.00%"
+],
+[
+"Cost of short-term funds",
+0.09,
+"0.00%"
+],
+[
+"Return on surplus cash",
+0.06,
+"0.00%"
+],
+[
+"Aggressive: long-term funds for current assets",
+1000,
+"#,##0.00"
+]
+],
+"steps": [
+{
+"k": "tp",
+"label": "Temporary current assets at the peak",
+"hint": "Peak − permanent",
+"fmt": "#,##0.00",
+"why": "2,600 − 1,500 = ₹1,100 lakh.",
+"ans": 1100
+},
+{
+"k": "ltm",
+"label": "Matching: long-term funds",
+"hint": "Fixed assets + permanent CA",
+"fmt": "#,##0.00",
+"why": "2,000 + 1,500 = ₹3,500 lakh.",
+"ans": 3500
+},
+{
+"k": "cm",
+"label": "Matching: yearly cost",
+"hint": "LT funds × 12% + average temporary × 9%",
+"fmt": "#,##0.00",
+"why": "3,500 × 12% + 550 × 9% = 420 + 49.5 = ₹469.5 lakh.",
+"ans": 469.5
+},
+{
+"k": "ltc",
+"label": "Conservative: long-term funds",
+"hint": "Fixed assets + peak CA",
+"fmt": "#,##0.00",
+"why": "2,000 + 2,600 = ₹4,600 lakh.",
+"ans": 4600
+},
+{
+"k": "cc",
+"label": "Conservative: yearly cost",
+"hint": "LT funds × 12% − surplus cash × 6%",
+"fmt": "#,##0.00",
+"why": "4,600 × 12% − (1,100 − 550) × 6% = 552 − 33 = ₹519 lakh: safest, costliest.",
+"ans": 519
+},
+{
+"k": "lta",
+"label": "Aggressive: long-term funds",
+"hint": "Fixed assets + 1,000",
+"fmt": "#,##0.00",
+"why": "2,000 + 1,000 = ₹3,000 lakh; ₹500 lakh of permanent needs is funded short-term.",
+"ans": 3000
+},
+{
+"k": "ca",
+"label": "Aggressive: yearly cost",
+"hint": "LT × 12% + (permanent gap + average temporary) × 9%",
+"fmt": "#,##0.00",
+"why": "3,000 × 12% + (500 + 550) × 9% = 360 + 94.5 = ₹454.5 lakh: cheapest, but ₹500 lakh must be rolled over every year.",
+"ans": 454.5
+},
+{
+"k": "sv",
+"label": "Saving of aggressive over conservative",
+"hint": "Conservative cost − aggressive cost",
+"fmt": "#,##0.00",
+"why": "519 − 454.5 = ₹64.5 lakh a year: the price of sleeping well. If the bank refuses to roll over in a bad year, the aggressive firm is in trouble.",
+"ans": 64.5
+}
+]
+},
+{
+"sheet": "W6 Discounts",
+"topic": "Session 2 · Planning and financing",
+"title": "W6 · Should Kaveri take its supplier's discount, and offer one to its retailers?",
+"text": "(a) A fabric mill offers Kaveri 2/10 net 40: a 2% discount if Kaveri pays within 10 days, otherwise the full amount by day 40. Kaveri's bank overdraft costs 11%. What does skipping the discount cost (EAR, 365 days)? (b) Kaveri's sales are ₹10,800 lakh a year (360-day year, as in the case). It wants retailers to pay in 30 days instead of 45 and is thinking of offering a 1% discount; assume every retailer takes it. Compare the interest saved on the cash freed with the cost of the discount. What is the break-even discount?",
+"lesson": "Skipping a supplier's discount is usually very expensive credit. Offering one to customers is worth it only if it costs less than the interest on the cash it frees.",
+"inp": [
+[
+"Supplier discount",
+0.02,
+"0.00%"
+],
+[
+"Discount period (days)",
+10,
+"0"
+],
+[
+"Net period (days)",
+40,
+"0"
+],
+[
+"Overdraft rate",
+0.11,
+"0.00%"
+],
+[
+"Kaveri sales (₹ lakh)",
+10800,
+"#,##0.00"
+],
+[
+"Current debtor days",
+45,
+"0"
+],
+[
+"Target debtor days",
+30,
+"0"
+],
+[
+"Discount offered to retailers",
+0.01,
+"0.00%"
+],
+[
+"Share of sales taking it",
+1,
+"0.00%"
+]
+],
+"steps": [
+{
+"k": "pc",
+"label": "Cost for the extra days",
+"hint": "d ÷ (1 − d)",
+"fmt": "0.0000%",
+"why": "2 ÷ 98 = 2.04% for 30 more days of credit.",
+"ans": 0.0204081632653061
+},
+{
+"k": "ear",
+"label": "Effective annual cost of skipping the discount",
+"hint": "(1 + d ÷ (1 − d))^(365 ÷ (net − discount days)) − 1",
+"fmt": "0.00%",
+"why": "1.0204^12.17 − 1 = 27.9%: far above 11%. Borrow on the overdraft and take the discount.",
+"ans": 0.278643315029666
+},
+{
+"k": "fr",
+"label": "Cash freed if retailers pay in 30 days (₹ lakh)",
+"hint": "Sales ÷ 360 × days saved",
+"fmt": "#,##0.00",
+"why": "30 × 15 = ₹450 lakh.",
+"ans": 450
+},
+{
+"k": "is",
+"label": "Yearly interest saved (₹ lakh)",
+"hint": "Cash freed × overdraft rate",
+"fmt": "#,##0.00",
+"why": "450 × 11% = ₹49.5 lakh.",
+"ans": 49.5
+},
+{
+"k": "dc",
+"label": "Yearly cost of the 1% discount (₹ lakh)",
+"hint": "Sales × share taking it × discount",
+"fmt": "#,##0.00",
+"why": "10,800 × 1% = ₹108 lakh.",
+"ans": 108
+},
+{
+"k": "net_",
+"label": "Net gain from offering the discount (₹ lakh)",
+"hint": "Interest saved − discount cost",
+"fmt": "#,##0.00",
+"why": "49.5 − 108 = −₹58.5 lakh: don't offer 1%.",
+"ans": -58.5
+},
+{
+"k": "be",
+"label": "Break-even discount",
+"hint": "Interest saved ÷ (sales × share)",
+"fmt": "0.000%",
+"why": "49.5 ÷ 10,800 = 0.458%. Above that, the discount costs more than the cash is worth; find another lever (invoicing faster, credit checks, the MSME 45-day rule).",
+"ans": 0.00458333333333333
+}
+]
+}
+]
